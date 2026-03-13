@@ -1,0 +1,29 @@
+{
+  "name": "mev-bot",
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "start":        "tsx src/index.ts",
+    "start:paper":  "cross-env TRADING_MODE=paper tsx src/index.ts",
+    "start:live":   "cross-env TRADING_MODE=live  tsx src/index.ts",
+    "build":        "tsc --noEmit",
+    "compile":      "hardhat compile --config hardhat.config.cjs",
+    "deploy":       "hardhat run scripts/deploy.cjs    --config hardhat.config.cjs --network bsc",
+    "simulate":     "hardhat run scripts/simulate.cjs  --config hardhat.config.cjs --network bsc",
+    "verify":       "hardhat verify --config hardhat.config.cjs --network bsc"
+  },
+  "dependencies": {
+    "cross-env":  "^7.0.3",
+    "dotenv":     "^16.4.5",
+    "ethers":     "^6.11.1",
+    "tsx":        "^4.7.2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers":  "^3.0.6",
+    "@nomicfoundation/hardhat-verify":  "^2.0.8",
+    "@openzeppelin/contracts":          "^5.0.2",
+    "@types/node":                      "^20.12.7",
+    "hardhat":                          "^2.22.3",
+    "typescript":                       "^5.4.5"
+  }
+}
